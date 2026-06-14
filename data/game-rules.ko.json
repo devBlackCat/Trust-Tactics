@@ -1,0 +1,62 @@
+{
+  "id": "cooperation_card_game",
+  "title": "협력카드게임",
+  "language": "ko",
+  "defaultRounds": 5,
+  "tournamentRounds": 200,
+  "initialScore": 15,
+  "defeatScore": 0,
+  "actions": {
+    "cooperate": {
+      "label": "협력",
+      "cardLabel": "천사 카드",
+      "image": "/assets/cards/cooperate.png",
+      "shortDescription": "상대와 함께 점수를 올립니다."
+    },
+    "betray": {
+      "label": "배신",
+      "cardLabel": "악마 카드",
+      "image": "/assets/cards/betray.png",
+      "shortDescription": "상대가 협력하면 5점을 얻습니다."
+    }
+  },
+  "scores": [
+    {
+      "player": "cooperate",
+      "opponent": "cooperate",
+      "playerScore": 3,
+      "opponentScore": 3,
+      "message": "서로 협력했습니다. 둘 다 3점을 얻습니다."
+    },
+    {
+      "player": "cooperate",
+      "opponent": "betray",
+      "playerScore": 0,
+      "opponentScore": 5,
+      "message": "왼쪽은 협력했지만 오른쪽은 배신했습니다. 왼쪽은 0점, 오른쪽은 5점을 얻습니다."
+    },
+    {
+      "player": "betray",
+      "opponent": "cooperate",
+      "playerScore": 5,
+      "opponentScore": 0,
+      "message": "왼쪽은 배신했고 오른쪽은 협력했습니다. 왼쪽은 5점을 얻고 오른쪽은 0점입니다."
+    },
+    {
+      "player": "betray",
+      "opponent": "betray",
+      "playerScore": 1,
+      "opponentScore": 1,
+      "message": "둘 다 배신했습니다. 둘 다 1점을 얻습니다."
+    }
+  ],
+  "uiText": {
+    "player": "플레이어",
+    "opponent": "상대",
+    "round": "라운드",
+    "score": "점수",
+    "cooperateButton": "협력 카드",
+    "betrayButton": "배신 카드",
+    "hiddenStrategy": "상대 전략은 결과 화면에서 공개됩니다."
+  }
+}

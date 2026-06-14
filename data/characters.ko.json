@@ -1,0 +1,1832 @@
+{
+  "version": "1.0.0",
+  "language": "ko",
+  "description": "협력카드게임의 전략 캐릭터 목록입니다. 각 캐릭터는 이름, 설명, 이미지 위치, 행동 규칙, 전투 특성을 이 파일에서 가져옵니다.",
+  "characters": [
+    {
+      "id": "fool",
+      "name": "호구",
+      "originName": "Always Cooperate",
+      "image": "/assets/opponent-characters/fool/fool.png",
+      "summary": "무조건 협력만 하는 순진한 캐릭터.",
+      "personality": [
+        "순진함",
+        "선량함",
+        "방어 없음"
+      ],
+      "cooperateRate": 1,
+      "betrayRate": 0,
+      "firstAction": "cooperate",
+      "strategyText": "매 라운드 협력 카드를 냅니다.",
+      "strategy": {
+        "type": "ruleSet",
+        "defaultAction": "cooperate",
+        "rules": [
+          {
+            "when": {
+              "always": true
+            },
+            "then": "cooperate"
+          }
+        ]
+      },
+      "strength": "협력적인 상대와 만나면 안정적으로 점수를 쌓습니다.",
+      "weakness": "배신하는 상대에게 계속 착취당합니다.",
+      "resultComment": {
+        "win": "호구를 상대로 이겼습니다. 하지만 이 승리는 신뢰를 이용한 결과입니다.",
+        "lose": "호구에게 졌습니다. 당신이 계속 협력했다는 뜻입니다.",
+        "draw": "둘 다 협력 위주로 움직였습니다."
+      },
+      "imageFolder": "/assets/opponent-characters/fool/",
+      "imageFileName": "fool.png",
+      "imageFallback": "호",
+      "trait": {
+        "id": "small-kindness",
+        "name": "작은 선의",
+        "description": "둘 다 협력했을 때 45% 확률로 양쪽이 +1점을 얻습니다. 한 경기 최대 3회만 발동합니다.",
+        "effects": [
+          {
+            "id": "shared_kindness",
+            "when": {
+              "bothCooperate": true
+            },
+            "chance": 0.45,
+            "maxTriggers": 3,
+            "cooldownRounds": 1,
+            "selfScore": 1,
+            "otherScore": 1,
+            "message": "호구의 작은 선의: 협력이 번져 양쪽 +1점"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cynic",
+      "name": "냉소주의자",
+      "originName": "Always Cheat",
+      "image": "/assets/opponent-characters/cynic/cynic.png",
+      "summary": "아무도 믿지 않고 무조건 배신하는 캐릭터.",
+      "personality": [
+        "불신",
+        "공격적",
+        "단기 이득"
+      ],
+      "cooperateRate": 0,
+      "betrayRate": 1,
+      "firstAction": "betray",
+      "strategyText": "매 라운드 배신 카드를 냅니다.",
+      "strategy": {
+        "type": "ruleSet",
+        "defaultAction": "betray",
+        "rules": [
+          {
+            "when": {
+              "always": true
+            },
+            "then": "betray"
+          }
+        ]
+      },
+      "strength": "단발전에서 협력하는 상대를 크게 이길 수 있습니다.",
+      "weakness": "반복전에서는 서로 배신만 반복해 점수가 낮아집니다.",
+      "resultComment": {
+        "win": "냉소주의자를 이겼습니다. 무조건 배신은 반복전에서 약해질 수 있습니다.",
+        "lose": "냉소주의자에게 당했습니다. 협력만 하면 계속 착취당합니다.",
+        "draw": "서로 배신이 반복되며 낮은 점수로 끝났습니다."
+      },
+      "imageFolder": "/assets/opponent-characters/cynic/",
+      "imageFileName": "cynic.png",
+      "imageFallback": "냉",
+      "trait": {
+        "id": "doubt-tax",
+        "name": "불신 세금",
+        "description": "협력한 상대를 배신하면 35% 확률로 +1점. 서로 배신하면 25% 확률로 상대 점수를 1점 깎습니다. 발동 횟수는 제한됩니다.",
+        "effects": [
+          {
+            "id": "exploit_tax",
+            "when": {
+              "selfExploitedOther": true,
+              "roundGte": 2
+            },
+            "chance": 0.35,
+            "maxTriggers": 3,
+            "selfScore": 1,
+            "message": "냉소주의자의 불신 세금: 이용한 대가로 자신 +1점"
+          },
+          {
+            "id": "mutual_decay",
+            "when": {
+              "bothBetray": true
+            },
+            "chance": 0.25,
+            "maxTriggers": 2,
+            "otherScore": -1,
+            "message": "냉소주의자의 불신 세금: 배신 분위기로 상대 -1점"
+          }
+        ]
+      }
+    },
+    {
+      "id": "grudger",
+      "name": "뒤끝",
+      "originName": "Grudger",
+      "image": "/assets/opponent-characters/grudger/grudger.png",
+      "summary": "처음엔 협력하지만, 한 번 배신당하면 끝까지 배신합니다.",
+      "personality": [
+        "복수심",
+        "기억력",
+        "관대하지 않음"
+      ],
+      "cooperateRate": 0.6,
+      "betrayRate": 0.4,
+      "firstAction": "cooperate",
+      "strategyText": "상대가 한 번이라도 배신하면 이후 계속 배신합니다.",
+      "strategy": {
+        "type": "ruleSet",
+        "defaultAction": "cooperate",
+        "rules": [
+          {
+            "when": {
+              "opponentEverAction": "betray"
+            },
+            "then": "betray"
+          },
+          {
+            "when": {
+              "always": true
+            },
+            "then": "cooperate"
+          }
+        ]
+      },
+      "strength": "한 번의 배신도 놓치지 않고 장기 보복합니다.",
+      "weakness": "오해나 실수도 용서하지 않아 관계 회복이 어렵습니다.",
+      "resultComment": {
+        "win": "뒤끝을 이겼습니다. 하지만 한 번의 배신이 관계를 완전히 망가뜨렸을 수 있습니다.",
+        "lose": "뒤끝에게 졌습니다. 초반 배신이 장기 손해로 돌아왔습니다.",
+        "draw": "한 번 깨진 신뢰가 계속 영향을 줬습니다."
+      },
+      "imageFolder": "/assets/opponent-characters/grudger/",
+      "imageFileName": "grudger.png",
+      "imageFallback": "뒤",
+      "trait": {
+        "id": "grudge-seal",
+        "name": "원한 봉인",
+        "description": "배신당한 이후 보복 배신을 하면 55% 확률로 상대의 이번 점수를 최대 2점으로 묶습니다. 연속 발동은 어렵습니다.",
+        "effects": [
+          {
+            "id": "revenge_seal",
+            "when": {
+              "otherEverAction": "betray",
+              "selfBetray": true
+            },
+            "chance": 0.55,
+            "maxTriggers": 4,
+            "cooldownRounds": 1,
+            "otherScoreCap": 2,
+            "message": "뒤끝의 원한 봉인: 보복 중 상대 점수 최대 2점"
+          }
+        ]
+      }
+    },
+    {
+      "id": "joker",
+      "name": "조커",
+      "originName": "Random",
+      "image": "/assets/opponent-characters/joker/joker.png",
+      "summary": "협력과 배신을 무작위로 선택하는 예측 불가 캐릭터.",
+      "personality": [
+        "랜덤",
+        "혼란",
+        "예측 불가"
+      ],
+      "cooperateRate": 0.5,
+      "betrayRate": 0.5,
+      "firstAction": "random",
+      "strategyText": "50% 확률로 협력, 50% 확률로 배신합니다.",
+      "strategy": {
+        "type": "weightedRandom",
+        "weights": {
+          "cooperate": 50,
+          "betray": 50
+        }
+      },
+      "strength": "패턴이 없어 상대가 예측하기 어렵습니다.",
+      "weakness": "일관된 협력 관계를 만들지 못합니다.",
+      "resultComment": {
+        "win": "조커를 이겼습니다. 예측 불가 전략은 안정적인 협력을 만들기 어렵습니다.",
+        "lose": "조커에게 졌습니다. 운이 나빴거나 대응이 흔들렸습니다.",
+        "draw": "무작위 선택 때문에 흐름이 일정하지 않았습니다."
+      },
+      "imageFolder": "/assets/opponent-characters/joker/",
+      "imageFileName": "joker.png",
+      "imageFallback": "조",
+      "trait": {
+        "id": "crooked-dice",
+        "name": "삐뚤어진 주사위",
+        "description": "3라운드마다 배신하면 45% 확률로 +1점, 4라운드마다 협력하면 35% 확률로 상대 점수 1점을 훔칩니다. 운빨 특성입니다.",
+        "effects": [
+          {
+            "id": "third_betray",
+            "when": {
+              "roundModulo": {
+                "value": 3,
+                "equals": 0
+              },
+              "selfBetray": true
+            },
+            "chance": 0.45,
+            "maxTriggers": 3,
+            "selfScore": 1,
+            "message": "조커의 삐뚤어진 주사위: 박자 배신으로 자신 +1점"
+          },
+          {
+            "id": "fourth_coop_steal",
+            "when": {
+              "roundModulo": {
+                "value": 4,
+                "equals": 0
+              },
+              "selfCooperate": true
+            },
+            "chance": 0.35,
+            "maxTriggers": 2,
+            "stealFromOther": 1,
+            "message": "조커의 삐뚤어진 주사위: 협력인 척 상대 점수 1점 훔침"
+          }
+        ]
+      }
+    },
+    {
+      "id": "calculator",
+      "name": "계산기",
+      "originName": "Calculator",
+      "image": "/assets/opponent-characters/calculator/calculator.png",
+      "summary": "상대의 협력 비율을 계산해서 움직이는 캐릭터.",
+      "personality": [
+        "계산적",
+        "확률 판단",
+        "조건부 협력"
+      ],
+      "cooperateRate": 0.5,
+      "betrayRate": 0.5,
+      "firstAction": "cooperate",
+      "strategyText": "상대의 협력률이 50% 이상이면 협력하고, 50% 미만이면 배신합니다.",
+      "strategy": {
+        "type": "ruleSet",
+        "defaultAction": "cooperate",
+        "rules": [
+          {
+            "when": {
+              "round": 1
+            },
+            "then": "cooperate"
+          },
+          {
+            "when": {
+              "opponentCooperateRateGte": 0.5
+            },
+            "then": "cooperate"
+          },
+          {
+            "when": {
+              "opponentCooperateRateLt": 0.5
+            },
+            "then": "betray"
+          }
+        ]
+      },
+      "strength": "상대의 행동 통계를 보고 빠르게 태도를 바꿉니다.",
+      "weakness": "낮은 빈도 배신이나 위장 협력에 속을 수 있습니다.",
+      "resultComment": {
+        "win": "계산기를 이겼습니다. 계산형은 조작당할 수 있습니다.",
+        "lose": "계산기에게 졌습니다. 당신의 행동 패턴이 읽혔습니다.",
+        "draw": "서로의 행동이 확률적으로 균형을 이뤘습니다."
+      },
+      "imageFolder": "/assets/opponent-characters/calculator/",
+      "imageFileName": "calculator.png",
+      "imageFallback": "계",
+      "trait": {
+        "id": "precise-rounding",
+        "name": "정밀 반올림",
+        "description": "상대가 직전에 협력했고 자신도 협력하면 40% 확률로 +1점. 같은 상황이 반복될수록 최대 2스택까지 보너스가 붙습니다.",
+        "effects": [
+          {
+            "id": "stable_rounding",
+            "when": {
+              "roundGte": 2,
+              "otherLastAction": "cooperate",
+              "selfCooperate": true
+            },
+            "chance": 0.4,
+            "maxTriggers": 3,
+            "cooldownRounds": 1,
+            "selfScore": 1,
+            "stack": {
+              "selfScorePerStack": 0.5,
+              "maxStacks": 2
+            },
+            "message": "계산기의 정밀 반올림: 안정 협력 계산으로 보너스"
+          }
+        ]
+      }
+    },
+    {
+      "id": "tit_for_tat",
+      "name": "티포탯",
+      "originName": "Tit for Tat",
+      "image": "/assets/opponent-characters/tit_for_tat/tit_for_tat.png",
+      "summary": "처음엔 협력하고, 그다음부터는 상대의 직전 행동을 따라합니다.",
+      "personality": [
+        "선량함",
+        "보복",
+        "용서",
+        "투명함"
+      ],
+      "cooperateRate": 0.7,
+      "betrayRate": 0.3,
+      "firstAction": "cooperate",
+      "strategyText": "1라운드는 협력. 이후에는 상대가 직전에 낸 카드를 그대로 따라합니다.",
+      "strategy": {
+        "type": "ruleSet",
+        "defaultAction": "cooperate",
+        "rules": [
+          {
+            "when": {
+              "round": 1
+            },
+            "then": "cooperate"
+          },
+          {
+            "when": {
+              "opponentLastAction": "cooperate"
+            },
+            "then": "cooperate"
+          },
+          {
+            "when": {
+              "opponentLastAction": "betray"
+            },
+            "then": "betray"
+          }
+        ]
+      },
+      "strength": "먼저 배신하지 않지만, 배신에는 바로 대응합니다.",
+      "weakness": "실수나 오해가 있으면 서로 보복하는 루프에 빠질 수 있습니다.",
+      "resultComment": {
+        "win": "티포탯을 이겼습니다. 하지만 티포탯에게도 높은 점수를 줬을 가능성이 큽니다.",
+        "lose": "티포탯에게 졌습니다. 반복전에서는 단순하고 투명한 보복 전략이 강합니다.",
+        "draw": "서로 협력하거나 서로 보복하는 흐름이 만들어졌습니다."
+      },
+      "imageFolder": "/assets/opponent-characters/tit_for_tat/",
+      "imageFileName": "tit_for_tat.png",
+      "imageFallback": "티",
+      "trait": {
+        "id": "mirror-interest",
+        "name": "거울 이자",
+        "description": "2라운드 이후 둘 다 협력하면 45% 확률로 양쪽이 +1점. 먼저 배신하지 않는 안정 협력에 보너스를 줍니다.",
+        "effects": [
+          {
+            "id": "mirror_coop",
+            "when": {
+              "roundGte": 2,
+              "bothCooperate": true
+            },
+            "chance": 0.45,
+            "maxTriggers": 3,
+            "cooldownRounds": 1,
+            "selfScore": 1,
+            "otherScore": 1,
+            "message": "티포탯의 거울 이자: 안정 협력으로 양쪽 +1점"
+          }
+        ]
+      }
+    },
+    {
+      "id": "generous_tit_for_tat",
+      "name": "관대한 티포캣",
+      "originName": "Generous Tit for Tat",
+      "image": "/assets/opponent-characters/generous_tit_for_tat/generous_tit_for_tat.png",
+      "summary": "티포탯처럼 움직이지만, 상대의 배신을 가끔 실수로 보고 용서합니다.",
+      "personality": [
+        "선량함",
+        "용서",
+        "실수 허용",
+        "관대함"
+      ],
+      "cooperateRate": 0.8,
+      "betrayRate": 0.2,
+      "firstAction": "cooperate",
+      "strategyText": "기본은 티포탯이지만, 상대가 한 번 배신해도 바로 보복하지 않고 두 번 연속 배신할 때만 배신합니다.",
+      "strategy": {
+        "type": "ruleSet",
+        "defaultAction": "cooperate",
+        "rules": [
+          {
+            "when": {
+              "round": 1
+            },
+            "then": "cooperate"
+          },
+          {
+            "when": {
+              "opponentLastActions": [
+                "betray",
+                "betray"
+              ]
+            },
+            "then": "betray"
+          },
+          {
+            "when": {
+              "always": true
+            },
+            "then": "cooperate"
+          }
+        ]
+      },
+      "strength": "실수나 오해가 있는 장기전에서 배신 루프를 끊습니다.",
+      "weakness": "악의적인 상대에게 몇 번 더 착취당할 수 있습니다.",
+      "resultComment": {
+        "win": "관대한 티포캣을 이겼습니다. 상대의 관대함을 이용했을 수 있습니다.",
+        "lose": "관대한 티포캣에게 졌습니다. 실수와 오해가 있는 게임에서는 관대한 전략이 강합니다.",
+        "draw": "용서가 배신 루프를 끊었습니다."
+      },
+      "imageFolder": "/assets/opponent-characters/generous_tit_for_tat/",
+      "imageFileName": "generous_tit_for_tat.png",
+      "imageFallback": "관",
+      "trait": {
+        "id": "forgiving-shield",
+        "name": "용서 방패",
+        "description": "협력하다 배신당하면 55% 확률로 자신의 점수를 최소 2점으로 보정하고 상대 점수는 최대 4점으로 제한합니다. 최대 2회.",
+        "effects": [
+          {
+            "id": "forgive_guard",
+            "when": {
+              "selfWasExploited": true
+            },
+            "chance": 0.55,
+            "maxTriggers": 2,
+            "selfScoreFloor": 2,
+            "otherScoreCap": 4,
+            "message": "관대한 티포캣의 용서 방패: 피해를 완충하고 상대 이득 제한"
+          },
+          {
+            "id": "repair_coop",
+            "when": {
+              "bothCooperate": true,
+              "otherEverAction": "betray"
+            },
+            "chance": 0.35,
+            "maxTriggers": 2,
+            "selfScore": 1,
+            "otherScore": 1,
+            "message": "관대한 티포캣의 관계 수리: 다시 협력하면 양쪽 +1점"
+          }
+        ]
+      }
+    },
+    {
+      "id": "detective",
+      "name": "탐정",
+      "originName": "Detective",
+      "image": "/assets/opponent-characters/detective/detective.png",
+      "summary": "초반에 상대를 테스트한 뒤, 보복하는 상대면 티포탯처럼 움직이고 호구면 착취합니다.",
+      "personality": [
+        "분석",
+        "테스트",
+        "착취 가능",
+        "전략적"
+      ],
+      "cooperateRate": 0.5,
+      "betrayRate": 0.5,
+      "firstAction": "cooperate",
+      "strategyText": "처음 4턴은 협력-배신-협력-협력. 그동안 상대가 배신하면 이후 티포탯, 한 번도 배신하지 않으면 계속 배신합니다.",
+      "strategy": {
+        "type": "ruleSet",
+        "defaultAction": "cooperate",
+        "rules": [
+          {
+            "when": {
+              "round": 1
+            },
+            "then": "cooperate"
+          },
+          {
+            "when": {
+              "round": 2
+            },
+            "then": "betray"
+          },
+          {
+            "when": {
+              "round": 3
+            },
+            "then": "cooperate"
+          },
+          {
+            "when": {
+              "round": 4
+            },
+            "then": "cooperate"
+          },
+          {
+            "when": {
+              "roundGte": 5,
+              "opponentEverBetrayedInFirstRounds": 4,
+              "opponentLastAction": "betray"
+            },
+            "then": "betray"
+          },
+          {
+            "when": {
+              "roundGte": 5,
+              "opponentEverBetrayedInFirstRounds": 4,
+              "opponentLastAction": "cooperate"
+            },
+            "then": "cooperate"
+          },
+          {
+            "when": {
+              "roundGte": 5,
+              "opponentNeverBetrayedInFirstRounds": 4
+            },
+            "then": "betray"
+          }
+        ]
+      },
+      "strength": "상대가 호구인지, 보복형인지 초반에 판별합니다.",
+      "weakness": "초반 테스트 패턴을 알고 있는 상대에게 역이용당합니다.",
+      "resultComment": {
+        "win": "탐정을 이겼습니다. 테스트 패턴을 역이용했습니다.",
+        "lose": "탐정에게 졌습니다. 초반 행동을 읽혀서 착취당했습니다.",
+        "draw": "탐정이 당신을 위험한 상대로 판단해 티포탯처럼 움직였습니다."
+      },
+      "imageFolder": "/assets/opponent-characters/detective/",
+      "imageFileName": "detective.png",
+      "imageFallback": "탐",
+      "trait": {
+        "id": "case-file",
+        "name": "사건 파일",
+        "description": "초반 테스트 배신은 60% 확률로 +1점, 5라운드 이후 분석이 끝난 배신은 35% 확률로 상대 점수 1점을 훔칩니다.",
+        "effects": [
+          {
+            "id": "test_betray",
+            "when": {
+              "roundLte": 4,
+              "selfBetray": true
+            },
+            "chance": 0.6,
+            "maxTriggers": 1,
+            "selfScore": 1,
+            "message": "탐정의 사건 파일: 초반 테스트 배신 +1점"
+          },
+          {
+            "id": "solved_steal",
+            "when": {
+              "roundGte": 5,
+              "selfExploitedOther": true
+            },
+            "chance": 0.35,
+            "maxTriggers": 2,
+            "stealFromOther": 1,
+            "message": "탐정의 사건 파일: 분석 완료 후 상대 점수 1점 회수"
+          }
+        ]
+      }
+    },
+    {
+      "id": "opportunist",
+      "name": "기회주의자",
+      "originName": "Opportunist",
+      "image": "/assets/opponent-characters/opportunist/opportunist.png",
+      "summary": "초반에는 협력하는 척하다가, 배신 비율이 너무 높아 보이지 않는 선에서 가끔 배신합니다.",
+      "personality": [
+        "위장 협력",
+        "착취",
+        "계산적 배신"
+      ],
+      "cooperateRate": 0.75,
+      "betrayRate": 0.25,
+      "firstAction": "cooperate",
+      "strategyText": "초반 3턴은 협력. 이후 자기 배신률이 25%를 넘지 않는 선에서 4턴마다 한 번 배신합니다.",
+      "strategy": {
+        "type": "ruleSet",
+        "defaultAction": "cooperate",
+        "rules": [
+          {
+            "when": {
+              "roundLte": 3
+            },
+            "then": "cooperate"
+          },
+          {
+            "when": {
+              "roundModulo": {
+                "value": 4,
+                "equals": 0
+              },
+              "selfBetrayRateLte": 0.25
+            },
+            "then": "betray"
+          },
+          {
+            "when": {
+              "always": true
+            },
+            "then": "cooperate"
+          }
+        ]
+      },
+      "strength": "협력 관계가 쌓인 뒤 낮은 빈도로 점수를 훔칩니다.",
+      "weakness": "보복형 전략에게 한 번 걸리면 장기 이득이 줄어듭니다.",
+      "resultComment": {
+        "win": "기회주의자를 이겼습니다. 가끔 배신하는 전략을 잡아냈습니다.",
+        "lose": "기회주의자에게 당했습니다. 협력 관계가 쌓인 뒤 배신당했습니다.",
+        "draw": "기회주의자의 낮은 배신률 때문에 판단이 애매했습니다."
+      },
+      "imageFolder": "/assets/opponent-characters/opportunist/",
+      "imageFileName": "opportunist.png",
+      "imageFallback": "기",
+      "trait": {
+        "id": "small-leak",
+        "name": "작은 누수",
+        "description": "4라운드마다 협력한 상대를 배신하면 55% 확률로 +1점. 낮은 빈도의 이득만 허용됩니다.",
+        "effects": [
+          {
+            "id": "timed_leak",
+            "when": {
+              "roundModulo": {
+                "value": 4,
+                "equals": 0
+              },
+              "selfExploitedOther": true
+            },
+            "chance": 0.55,
+            "maxTriggers": 2,
+            "cooldownRounds": 2,
+            "selfScore": 1,
+            "message": "기회주의자의 작은 누수: 타이밍 배신으로 자신 +1점"
+          }
+        ]
+      }
+    },
+    {
+      "id": "fake_tit_for_tat",
+      "name": "가짜 티포탯",
+      "originName": "Fake Tit for Tat",
+      "image": "/assets/opponent-characters/fake_tit_for_tat/fake_tit_for_tat.png",
+      "summary": "겉으로는 티포탯처럼 보이지만, 상대가 협력해도 열 번에 한 번 정도 배신합니다.",
+      "personality": [
+        "위장",
+        "얌체",
+        "낮은 빈도 배신"
+      ],
+      "cooperateRate": 0.9,
+      "betrayRate": 0.1,
+      "firstAction": "cooperate",
+      "strategyText": "대부분 티포탯처럼 행동하지만, 상대가 협력했을 때 10번째 협력 기회마다 한 번 배신합니다.",
+      "strategy": {
+        "type": "ruleSet",
+        "defaultAction": "cooperate",
+        "rules": [
+          {
+            "when": {
+              "round": 1
+            },
+            "then": "cooperate"
+          },
+          {
+            "when": {
+              "opponentLastAction": "betray"
+            },
+            "then": "betray"
+          },
+          {
+            "when": {
+              "opponentLastAction": "cooperate",
+              "selfCooperateOpportunityModulo": {
+                "value": 10,
+                "equals": 0
+              }
+            },
+            "then": "betray"
+          },
+          {
+            "when": {
+              "opponentLastAction": "cooperate"
+            },
+            "then": "cooperate"
+          }
+        ]
+      },
+      "strength": "협력적인 얼굴로 낮은 빈도의 배신 이득을 얻습니다.",
+      "weakness": "긴 반복전에서는 숨은 배신 패턴이 드러납니다.",
+      "resultComment": {
+        "win": "가짜 티포탯을 이겼습니다. 숨은 배신 패턴을 찾아냈습니다.",
+        "lose": "가짜 티포탯에게 졌습니다. 티포탯인 줄 믿다가 가끔씩 손해를 봤습니다.",
+        "draw": "겉보기엔 협력적이지만 작은 배신이 점수 차이를 만들었습니다."
+      },
+      "imageFolder": "/assets/opponent-characters/fake_tit_for_tat/",
+      "imageFileName": "fake_tit_for_tat.png",
+      "imageFallback": "가",
+      "trait": {
+        "id": "painted-smile",
+        "name": "칠한 미소",
+        "description": "5라운드 이후 협력한 상대를 배신하면 45% 확률로 자신 +1점, 상대 -1점. 한 경기 최대 2회입니다.",
+        "effects": [
+          {
+            "id": "late_fake",
+            "when": {
+              "roundGte": 5,
+              "selfExploitedOther": true
+            },
+            "chance": 0.45,
+            "maxTriggers": 2,
+            "cooldownRounds": 2,
+            "selfScore": 1,
+            "otherScore": -1,
+            "message": "가짜 티포탯의 칠한 미소: 늦은 배신으로 자신 +1점, 상대 -1점"
+          }
+        ]
+      }
+    },
+    {
+      "id": "first_striker",
+      "name": "선빵러",
+      "originName": "First Striker",
+      "summary": "첫 라운드에 먼저 배신해서 분위기를 잡고, 이후에는 상대의 직전 행동을 따라갑니다.",
+      "personality": [
+        "선제공격",
+        "압박",
+        "조건부 보복"
+      ],
+      "cooperateRate": 0.55,
+      "betrayRate": 0.45,
+      "firstAction": "betray",
+      "strategyText": "1라운드는 배신. 이후에는 상대가 직전에 협력하면 협력하고, 배신하면 배신합니다.",
+      "strategy": {
+        "type": "ruleSet",
+        "defaultAction": "cooperate",
+        "rules": [
+          {
+            "when": {
+              "round": 1
+            },
+            "then": "betray"
+          },
+          {
+            "when": {
+              "opponentLastAction": "betray"
+            },
+            "then": "betray"
+          },
+          {
+            "when": {
+              "opponentLastAction": "cooperate"
+            },
+            "then": "cooperate"
+          }
+        ]
+      },
+      "strength": "초반 한 번의 배신으로 협력형 상대에게 점수 차이를 만들 수 있습니다.",
+      "weakness": "보복형 상대와 만나면 바로 배신 루프에 들어갈 수 있습니다.",
+      "resultComment": {
+        "win": "선빵러를 이겼습니다. 초반 압박을 버텼습니다.",
+        "lose": "선빵러에게 졌습니다. 첫 라운드의 손해가 크게 작용했습니다.",
+        "draw": "초반 배신 이후 서로 비슷한 흐름으로 굳어졌습니다."
+      },
+      "imageFallback": "선",
+      "imageFolder": "/assets/opponent-characters/first_striker/",
+      "imageFileName": "first_striker.png",
+      "image": "/assets/opponent-characters/first_striker/first_striker.png",
+      "trait": {
+        "id": "first-scratch",
+        "name": "첫 상처",
+        "description": "1라운드 배신 시 85% 확률로 자신 +1점, 상대 -1점. 초반 전용 특성입니다.",
+        "effects": [
+          {
+            "id": "opening_cut",
+            "when": {
+              "round": 1,
+              "selfBetray": true
+            },
+            "chance": 0.85,
+            "oncePerMatch": true,
+            "selfScore": 1,
+            "otherScore": -1,
+            "message": "선빵러의 첫 상처: 첫 배신으로 자신 +1점, 상대 -1점"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alternator",
+      "name": "변덕쟁이",
+      "originName": "Alternator",
+      "summary": "협력과 배신을 번갈아 내는 리듬형 캐릭터.",
+      "personality": [
+        "변덕",
+        "리듬",
+        "예측 가능하지만 불편함"
+      ],
+      "cooperateRate": 0.5,
+      "betrayRate": 0.5,
+      "firstAction": "cooperate",
+      "strategyText": "홀수 라운드는 협력, 짝수 라운드는 배신합니다.",
+      "strategy": {
+        "type": "ruleSet",
+        "defaultAction": "cooperate",
+        "rules": [
+          {
+            "when": {
+              "roundModulo": {
+                "value": 2,
+                "equals": 0
+              }
+            },
+            "then": "betray"
+          },
+          {
+            "when": {
+              "always": true
+            },
+            "then": "cooperate"
+          }
+        ]
+      },
+      "strength": "행동이 단순하지만 협력 흐름을 계속 흔듭니다.",
+      "weakness": "패턴이 너무 명확해서 장기전에서는 읽히기 쉽습니다.",
+      "resultComment": {
+        "win": "변덕쟁이를 이겼습니다. 반복 패턴을 읽었습니다.",
+        "lose": "변덕쟁이에게 졌습니다. 규칙적인 배신에 계속 흔들렸습니다.",
+        "draw": "서로 리듬을 맞추거나 보복하면서 비슷하게 끝났습니다."
+      },
+      "imageFallback": "변",
+      "imageFolder": "/assets/opponent-characters/alternator/",
+      "imageFileName": "alternator.png",
+      "image": "/assets/opponent-characters/alternator/alternator.png",
+      "trait": {
+        "id": "zigzag-engine",
+        "name": "지그재그 엔진",
+        "description": "직전과 다른 카드를 내면 45% 확률로 +1점. 최대 3회까지 리듬 보너스를 받습니다.",
+        "effects": [
+          {
+            "id": "switch_from_coop",
+            "when": {
+              "selfLastAction": "cooperate",
+              "selfBetray": true
+            },
+            "chance": 0.45,
+            "maxTriggers": 3,
+            "selfScore": 1,
+            "message": "변덕쟁이의 지그재그 엔진: 협력 다음 배신 +1점"
+          },
+          {
+            "id": "switch_from_betray",
+            "when": {
+              "selfLastAction": "betray",
+              "selfCooperate": true
+            },
+            "chance": 0.45,
+            "maxTriggers": 3,
+            "selfScore": 1,
+            "message": "변덕쟁이의 지그재그 엔진: 배신 다음 협력 +1점"
+          }
+        ]
+      }
+    },
+    {
+      "id": "coward",
+      "name": "겁쟁이",
+      "originName": "Coward",
+      "summary": "평소에는 협력하지만 자기 점수가 낮아지면 바로 배신으로 몸을 지킵니다.",
+      "personality": [
+        "생존본능",
+        "방어적",
+        "위험회피"
+      ],
+      "cooperateRate": 0.7,
+      "betrayRate": 0.3,
+      "firstAction": "cooperate",
+      "strategyText": "자기 점수가 12점 이하가 되면 배신하고, 그 외에는 협력합니다.",
+      "strategy": {
+        "type": "ruleSet",
+        "defaultAction": "cooperate",
+        "rules": [
+          {
+            "when": {
+              "selfScoreLte": 12
+            },
+            "then": "betray"
+          },
+          {
+            "when": {
+              "always": true
+            },
+            "then": "cooperate"
+          }
+        ]
+      },
+      "strength": "위험해질 때 태도를 바꿔 쉽게 무너지지 않습니다.",
+      "weakness": "방어적인 배신이 상대의 보복을 부를 수 있습니다.",
+      "resultComment": {
+        "win": "겁쟁이를 이겼습니다. 위기 방어를 뚫었습니다.",
+        "lose": "겁쟁이에게 졌습니다. 상대가 위험할 때 배신으로 살아남았습니다.",
+        "draw": "위기 방어와 협력이 섞여 비슷하게 끝났습니다."
+      },
+      "imageFallback": "겁",
+      "imageFolder": "/assets/opponent-characters/coward/",
+      "imageFileName": "coward.png",
+      "image": "/assets/opponent-characters/coward/coward.png",
+      "trait": {
+        "id": "scared-shell",
+        "name": "겁먹은 껍질",
+        "description": "점수가 8점 이하일 때 협력하면 60% 확률로 자신 +1점. 낮은 점수에서만 숨을 돌립니다.",
+        "effects": [
+          {
+            "id": "low_score_coop",
+            "when": {
+              "selfScoreLte": 8,
+              "selfCooperate": true
+            },
+            "chance": 0.6,
+            "maxTriggers": 3,
+            "cooldownRounds": 1,
+            "selfScore": 1,
+            "message": "겁쟁이의 겁먹은 껍질: 낮은 점수에서 협력해 자신 +1점"
+          }
+        ]
+      }
+    },
+    {
+      "id": "jealous_guard",
+      "name": "질투감시자",
+      "originName": "Jealous Guard",
+      "summary": "상대 점수가 높아지면 협력을 끊고 배신으로 견제합니다.",
+      "personality": [
+        "견제",
+        "질투",
+        "점수 감시"
+      ],
+      "cooperateRate": 0.65,
+      "betrayRate": 0.35,
+      "firstAction": "cooperate",
+      "strategyText": "상대 점수가 25점 이상이면 배신하고, 그 전에는 협력합니다.",
+      "strategy": {
+        "type": "ruleSet",
+        "defaultAction": "cooperate",
+        "rules": [
+          {
+            "when": {
+              "opponentScoreGte": 25
+            },
+            "then": "betray"
+          },
+          {
+            "when": {
+              "always": true
+            },
+            "then": "cooperate"
+          }
+        ]
+      },
+      "strength": "상대가 독주하는 상황을 늦출 수 있습니다.",
+      "weakness": "좋은 협력 관계도 상대가 앞서면 깨뜨립니다.",
+      "resultComment": {
+        "win": "질투감시자를 이겼습니다. 견제를 넘어섰습니다.",
+        "lose": "질투감시자에게 졌습니다. 점수 차이가 벌어질 때 견제당했습니다.",
+        "draw": "상대 견제로 협력 흐름이 멈췄습니다."
+      },
+      "imageFallback": "질",
+      "imageFolder": "/assets/opponent-characters/jealous_guard/",
+      "imageFileName": "jealous_guard.png",
+      "image": "/assets/opponent-characters/jealous_guard/jealous_guard.png",
+      "trait": {
+        "id": "jealous-hook",
+        "name": "질투 갈고리",
+        "description": "뒤지고 있을 때 배신하면 45% 확률로 상대 점수 1점을 훔칩니다. 역전용 특성입니다.",
+        "effects": [
+          {
+            "id": "behind_steal",
+            "when": {
+              "selfBehind": true,
+              "selfBetray": true
+            },
+            "chance": 0.45,
+            "maxTriggers": 3,
+            "cooldownRounds": 1,
+            "stealFromOther": 1,
+            "message": "질투감시자의 질투 갈고리: 뒤처진 상태에서 상대 점수 1점 훔침"
+          }
+        ]
+      }
+    },
+    {
+      "id": "predator",
+      "name": "약탈자",
+      "originName": "Predator",
+      "summary": "상대가 착하다고 판단되면 계속 배신해 점수를 빼앗습니다.",
+      "personality": [
+        "포식",
+        "착취",
+        "강약약강"
+      ],
+      "cooperateRate": 0.25,
+      "betrayRate": 0.75,
+      "firstAction": "betray",
+      "strategyText": "상대 협력률이 70% 이상이면 배신하고, 그보다 낮으면 협력하는 척합니다.",
+      "strategy": {
+        "type": "ruleSet",
+        "defaultAction": "cooperate",
+        "rules": [
+          {
+            "when": {
+              "round": 1
+            },
+            "then": "betray"
+          },
+          {
+            "when": {
+              "opponentCooperateRateGte": 0.7
+            },
+            "then": "betray"
+          },
+          {
+            "when": {
+              "always": true
+            },
+            "then": "cooperate"
+          }
+        ]
+      },
+      "strength": "순진하거나 관대한 상대를 빠르게 착취합니다.",
+      "weakness": "보복형 상대가 많아지면 이득이 급격히 줄어듭니다.",
+      "resultComment": {
+        "win": "약탈자를 이겼습니다. 착취 패턴을 막았습니다.",
+        "lose": "약탈자에게 졌습니다. 선의를 약점으로 이용당했습니다.",
+        "draw": "약탈과 방어가 반복되었습니다."
+      },
+      "imageFallback": "약",
+      "imageFolder": "/assets/opponent-characters/predator/",
+      "imageFileName": "predator.png",
+      "image": "/assets/opponent-characters/predator/predator.png",
+      "trait": {
+        "id": "wound-hunt",
+        "name": "상처 사냥",
+        "description": "상대가 10점 이하일 때 협력한 상대를 배신하면 50% 확률로 자신 +1점, 상대 -1점. 최대 2회입니다.",
+        "effects": [
+          {
+            "id": "weak_target",
+            "when": {
+              "otherScoreLte": 10,
+              "selfExploitedOther": true
+            },
+            "chance": 0.5,
+            "maxTriggers": 2,
+            "cooldownRounds": 1,
+            "selfScore": 1,
+            "otherScore": -1,
+            "message": "약탈자의 상처 사냥: 약해진 상대를 노려 자신 +1점, 상대 -1점"
+          }
+        ]
+      }
+    },
+    {
+      "id": "insurer",
+      "name": "보험가",
+      "originName": "Insurer",
+      "summary": "대부분 협력하지만 일정 주기마다 배신해서 보험 점수를 챙깁니다.",
+      "personality": [
+        "보험",
+        "주기적 배신",
+        "안정 추구"
+      ],
+      "cooperateRate": 0.8,
+      "betrayRate": 0.2,
+      "firstAction": "cooperate",
+      "strategyText": "5라운드마다 한 번 배신하고, 나머지는 협력합니다.",
+      "strategy": {
+        "type": "ruleSet",
+        "defaultAction": "cooperate",
+        "rules": [
+          {
+            "when": {
+              "roundModulo": {
+                "value": 5,
+                "equals": 0
+              }
+            },
+            "then": "betray"
+          },
+          {
+            "when": {
+              "always": true
+            },
+            "then": "cooperate"
+          }
+        ]
+      },
+      "strength": "협력 흐름을 유지하면서 가끔 추가 이득을 노립니다.",
+      "weakness": "주기적 배신이 들키면 보복을 부릅니다.",
+      "resultComment": {
+        "win": "보험가를 이겼습니다. 정해진 배신 타이밍을 넘겼습니다.",
+        "lose": "보험가에게 졌습니다. 작은 배신들이 누적되었습니다.",
+        "draw": "주기적 배신과 협력이 균형을 이뤘습니다."
+      },
+      "imageFallback": "보",
+      "imageFolder": "/assets/opponent-characters/insurer/",
+      "imageFileName": "insurer.png",
+      "image": "/assets/opponent-characters/insurer/insurer.png",
+      "trait": {
+        "id": "insurance-claim",
+        "name": "보험 청구",
+        "description": "협력하다 배신당하면 60% 확률로 자신의 이번 점수를 최소 2점으로 보정하고 상대 점수를 최대 4점으로 제한합니다.",
+        "effects": [
+          {
+            "id": "claim",
+            "when": {
+              "selfWasExploited": true
+            },
+            "chance": 0.6,
+            "maxTriggers": 3,
+            "cooldownRounds": 1,
+            "selfScoreFloor": 2,
+            "otherScoreCap": 4,
+            "message": "보험가의 보험 청구: 피해 보정 및 상대 이득 제한"
+          }
+        ]
+      }
+    },
+    {
+      "id": "apologizer",
+      "name": "사과꾼",
+      "originName": "Apologizer",
+      "summary": "상대가 배신해도 바로 화내지 않고 높은 확률로 한 번 더 협력합니다.",
+      "personality": [
+        "화해",
+        "관대함",
+        "불안정한 용서"
+      ],
+      "cooperateRate": 0.75,
+      "betrayRate": 0.25,
+      "firstAction": "cooperate",
+      "strategyText": "상대가 직전에 배신하면 70%는 협력, 30%는 배신합니다. 그 외에는 협력합니다.",
+      "strategy": {
+        "type": "ruleSet",
+        "defaultAction": "cooperate",
+        "rules": [
+          {
+            "when": {
+              "opponentLastAction": "betray"
+            },
+            "then": {
+              "randomByRate": {
+                "cooperate": 70,
+                "betray": 30
+              }
+            }
+          },
+          {
+            "when": {
+              "always": true
+            },
+            "then": "cooperate"
+          }
+        ]
+      },
+      "strength": "실수로 생긴 배신 루프를 끊을 가능성이 큽니다.",
+      "weakness": "악의적인 배신자에게는 계속 손해를 볼 수 있습니다.",
+      "resultComment": {
+        "win": "사과꾼을 이겼습니다. 상대의 용서를 이용했을 수 있습니다.",
+        "lose": "사과꾼에게 졌습니다. 용서가 장기 협력으로 이어졌습니다.",
+        "draw": "사과와 보복 사이에서 균형이 생겼습니다."
+      },
+      "imageFallback": "사",
+      "imageFolder": "/assets/opponent-characters/apologizer/",
+      "imageFileName": "apologizer.png",
+      "image": "/assets/opponent-characters/apologizer/apologizer.png",
+      "trait": {
+        "id": "repair-gift",
+        "name": "수선 선물",
+        "description": "직전에 배신하고 이번에 협력하면 70% 확률로 자신 +1점, 상대 +1점. 관계 회복 특성입니다.",
+        "effects": [
+          {
+            "id": "after_betray_coop",
+            "when": {
+              "selfLastAction": "betray",
+              "selfCooperate": true
+            },
+            "chance": 0.7,
+            "maxTriggers": 3,
+            "cooldownRounds": 1,
+            "selfScore": 1,
+            "otherScore": 1,
+            "message": "사과꾼의 수선 선물: 배신 뒤 협력으로 양쪽 +1점"
+          }
+        ]
+      }
+    },
+    {
+      "id": "faulty_mirror",
+      "name": "깨진거울",
+      "originName": "Faulty Mirror",
+      "summary": "상대를 따라하려 하지만 가끔 엉뚱한 카드를 냅니다.",
+      "personality": [
+        "불안정",
+        "모방",
+        "오작동"
+      ],
+      "cooperateRate": 0.6,
+      "betrayRate": 0.4,
+      "firstAction": "cooperate",
+      "strategyText": "상대가 직전에 협력하면 80% 협력, 20% 배신. 상대가 배신하면 80% 배신, 20% 협력합니다.",
+      "strategy": {
+        "type": "ruleSet",
+        "defaultAction": "cooperate",
+        "rules": [
+          {
+            "when": {
+              "round": 1
+            },
+            "then": "cooperate"
+          },
+          {
+            "when": {
+              "opponentLastAction": "cooperate"
+            },
+            "then": {
+              "randomByRate": {
+                "cooperate": 80,
+                "betray": 20
+              }
+            }
+          },
+          {
+            "when": {
+              "opponentLastAction": "betray"
+            },
+            "then": {
+              "randomByRate": {
+                "cooperate": 20,
+                "betray": 80
+              }
+            }
+          }
+        ]
+      },
+      "strength": "기본은 보복형이지만 예측이 조금 어렵습니다.",
+      "weakness": "실수성 배신으로 좋은 관계를 망칠 수 있습니다.",
+      "resultComment": {
+        "win": "깨진거울을 이겼습니다. 불안정한 모방을 이용했습니다.",
+        "lose": "깨진거울에게 졌습니다. 엉뚱한 타이밍에 흔들렸습니다.",
+        "draw": "서로의 오작동이 균형을 만들었습니다."
+      },
+      "imageFallback": "깨",
+      "imageFolder": "/assets/opponent-characters/faulty_mirror/",
+      "imageFileName": "faulty_mirror.png",
+      "image": "/assets/opponent-characters/faulty_mirror/faulty_mirror.png",
+      "trait": {
+        "id": "cracked-reflection",
+        "name": "금 간 반사",
+        "description": "서로 배신하면 45% 확률로 자신의 이번 점수가 1.5배가 됩니다. 기본 점수가 작아서 폭발력은 제한됩니다.",
+        "effects": [
+          {
+            "id": "mutual_betray_reflect",
+            "when": {
+              "bothBetray": true
+            },
+            "chance": 0.45,
+            "maxTriggers": 3,
+            "cooldownRounds": 1,
+            "selfScoreMultiplier": 1.5,
+            "message": "깨진거울의 금 간 반사: 서로 배신 점수 1.5배"
+          }
+        ]
+      }
+    },
+    {
+      "id": "warmonger",
+      "name": "전쟁광",
+      "originName": "Warmonger",
+      "summary": "상대가 한 번이라도 배신하면 전투 상태로 보고 계속 배신합니다. 그 전에도 자주 공격합니다.",
+      "personality": [
+        "공격적",
+        "전투본능",
+        "불신"
+      ],
+      "cooperateRate": 0.2,
+      "betrayRate": 0.8,
+      "firstAction": "betray",
+      "strategyText": "상대가 한 번이라도 배신하면 계속 배신합니다. 그 전에는 70% 확률로 배신합니다.",
+      "strategy": {
+        "type": "ruleSet",
+        "defaultAction": "betray",
+        "rules": [
+          {
+            "when": {
+              "opponentEverAction": "betray"
+            },
+            "then": "betray"
+          },
+          {
+            "when": {
+              "always": true
+            },
+            "then": {
+              "randomByRate": {
+                "cooperate": 30,
+                "betray": 70
+              }
+            }
+          }
+        ]
+      },
+      "strength": "단기전에서 상대를 강하게 압박합니다.",
+      "weakness": "협력 점수 생산력이 낮아 생존전 후반에 약해질 수 있습니다.",
+      "resultComment": {
+        "win": "전쟁광을 이겼습니다. 공격 일변도를 버텼습니다.",
+        "lose": "전쟁광에게 졌습니다. 계속된 공격에 밀렸습니다.",
+        "draw": "전쟁 상태가 오래 지속되었습니다."
+      },
+      "imageFallback": "전",
+      "imageFolder": "/assets/opponent-characters/warmonger/",
+      "imageFileName": "warmonger.png",
+      "image": "/assets/opponent-characters/warmonger/warmonger.png",
+      "trait": {
+        "id": "war-drum",
+        "name": "전쟁 북소리",
+        "description": "서로 배신하면 40% 확률로 자신 +1점, 상대 -1점. 최대 3회만 전쟁 분위기를 키웁니다.",
+        "effects": [
+          {
+            "id": "war_betray",
+            "when": {
+              "bothBetray": true
+            },
+            "chance": 0.4,
+            "maxTriggers": 3,
+            "cooldownRounds": 1,
+            "selfScore": 1,
+            "otherScore": -1,
+            "message": "전쟁광의 전쟁 북소리: 서로 배신 속 자신 +1점, 상대 -1점"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pacifist_switch",
+      "name": "평화스위치",
+      "originName": "Pacifist Switch",
+      "summary": "상대가 너무 자주 배신하면 오히려 협력으로 돌아와 관계 회복을 시도합니다.",
+      "personality": [
+        "평화",
+        "회복",
+        "비폭력"
+      ],
+      "cooperateRate": 0.85,
+      "betrayRate": 0.15,
+      "firstAction": "cooperate",
+      "strategyText": "상대 배신률이 50% 이상이면 협력으로 관계 회복을 시도하고, 낮으면 상대 직전 행동을 따라합니다.",
+      "strategy": {
+        "type": "ruleSet",
+        "defaultAction": "cooperate",
+        "rules": [
+          {
+            "when": {
+              "opponentBetrayRateGte": 0.5
+            },
+            "then": "cooperate"
+          },
+          {
+            "when": {
+              "opponentLastAction": "betray"
+            },
+            "then": "betray"
+          },
+          {
+            "when": {
+              "always": true
+            },
+            "then": "cooperate"
+          }
+        ]
+      },
+      "strength": "배신 루프를 끊는 방향으로 움직입니다.",
+      "weakness": "강한 착취자에게는 너무 순하게 보일 수 있습니다.",
+      "resultComment": {
+        "win": "평화스위치를 이겼습니다. 회복 시도를 이용했습니다.",
+        "lose": "평화스위치에게 졌습니다. 협력 회복이 점수 생산으로 이어졌습니다.",
+        "draw": "보복과 회복이 번갈아 나타났습니다."
+      },
+      "imageFallback": "평",
+      "imageFolder": "/assets/opponent-characters/pacifist_switch/",
+      "imageFileName": "pacifist_switch.png",
+      "image": "/assets/opponent-characters/pacifist_switch/pacifist_switch.png",
+      "trait": {
+        "id": "ceasefire-switch",
+        "name": "휴전 스위치",
+        "description": "협력하다 배신당하면 45% 확률로 상대 점수를 최대 4점으로 제한합니다. 뒤지고 있을 때 둘 다 협력하면 35% 확률로 자신 +1점. 조건과 횟수 제한이 있습니다.",
+        "effects": [
+          {
+            "id": "betray_cap",
+            "when": {
+              "selfWasExploited": true
+            },
+            "chance": 0.45,
+            "maxTriggers": 2,
+            "cooldownRounds": 1,
+            "otherScoreCap": 4,
+            "message": "평화스위치의 휴전 스위치: 배신한 상대 점수 최대 4점"
+          },
+          {
+            "id": "behind_peace",
+            "when": {
+              "bothCooperate": true,
+              "selfBehind": true
+            },
+            "chance": 0.35,
+            "maxTriggers": 2,
+            "cooldownRounds": 1,
+            "selfScore": 1,
+            "message": "평화스위치의 휴전 스위치: 뒤처진 협력으로 자신 +1점"
+          }
+        ]
+      }
+    },
+    {
+      "id": "observer",
+      "name": "관찰자",
+      "originName": "Observer",
+      "summary": "초반에는 얌전히 관찰하고, 상대 배신률이 일정 이상이면 차갑게 배신합니다.",
+      "personality": [
+        "관찰",
+        "판단",
+        "지연 대응"
+      ],
+      "cooperateRate": 0.65,
+      "betrayRate": 0.35,
+      "firstAction": "cooperate",
+      "strategyText": "3라운드까지는 협력. 이후 상대 배신률이 25% 이상이면 배신합니다.",
+      "strategy": {
+        "type": "ruleSet",
+        "defaultAction": "cooperate",
+        "rules": [
+          {
+            "when": {
+              "roundLte": 3
+            },
+            "then": "cooperate"
+          },
+          {
+            "when": {
+              "opponentBetrayRateGte": 0.25
+            },
+            "then": "betray"
+          },
+          {
+            "when": {
+              "always": true
+            },
+            "then": "cooperate"
+          }
+        ]
+      },
+      "strength": "초반 데이터가 쌓인 뒤 안정적으로 대응합니다.",
+      "weakness": "초반 착취에는 대응이 늦습니다.",
+      "resultComment": {
+        "win": "관찰자를 이겼습니다. 판단이 늦은 틈을 노렸습니다.",
+        "lose": "관찰자에게 졌습니다. 행동 패턴을 읽혔습니다.",
+        "draw": "관찰 후 대응이 균형을 만들었습니다."
+      },
+      "imageFallback": "관",
+      "imageFolder": "/assets/opponent-characters/observer/",
+      "imageFileName": "observer.png",
+      "image": "/assets/opponent-characters/observer/observer.png",
+      "trait": {
+        "id": "late-reading",
+        "name": "늦은 판독",
+        "description": "4라운드 이후 배신 이력이 있는 상대에게 배신하면 45% 확률로 상대 점수를 최대 3점으로 제한합니다.",
+        "effects": [
+          {
+            "id": "read_betrayer",
+            "when": {
+              "roundGte": 4,
+              "otherEverAction": "betray",
+              "selfBetray": true
+            },
+            "chance": 0.45,
+            "maxTriggers": 3,
+            "cooldownRounds": 1,
+            "otherScoreCap": 3,
+            "message": "관찰자의 늦은 판독: 배신 이력 상대 점수 최대 3점"
+          }
+        ]
+      }
+    },
+    {
+      "id": "kingmaker",
+      "name": "왕관제조기",
+      "originName": "Kingmaker",
+      "summary": "상대가 앞서가면 협력해서 더 키우고, 자기가 뒤처지면 배신합니다. 순위 싸움을 이상하게 만듭니다.",
+      "personality": [
+        "혼란",
+        "왕 만들기",
+        "역전 노림"
+      ],
+      "cooperateRate": 0.55,
+      "betrayRate": 0.45,
+      "firstAction": "cooperate",
+      "strategyText": "자기 점수가 12점 이하이면 배신하고, 상대 점수가 25점 이상이면 오히려 협력합니다. 그 외에는 랜덤입니다.",
+      "strategy": {
+        "type": "ruleSet",
+        "defaultAction": "cooperate",
+        "rules": [
+          {
+            "when": {
+              "selfScoreLte": 12
+            },
+            "then": "betray"
+          },
+          {
+            "when": {
+              "opponentScoreGte": 25
+            },
+            "then": "cooperate"
+          },
+          {
+            "when": {
+              "always": true
+            },
+            "then": {
+              "randomByRate": {
+                "cooperate": 55,
+                "betray": 45
+              }
+            }
+          }
+        ]
+      },
+      "strength": "예상하기 어려운 점수 흐름을 만듭니다.",
+      "weakness": "일관성이 낮아 장기 협력 관계가 약합니다.",
+      "resultComment": {
+        "win": "왕관제조기를 이겼습니다. 혼란스러운 흐름을 넘겼습니다.",
+        "lose": "왕관제조기에게 졌습니다. 이상한 점수 흐름에 말렸습니다.",
+        "draw": "둘 다 점수 흐름을 잡기 어려웠습니다."
+      },
+      "imageFallback": "왕",
+      "imageFolder": "/assets/opponent-characters/kingmaker/",
+      "imageFileName": "kingmaker.png",
+      "image": "/assets/opponent-characters/kingmaker/kingmaker.png",
+      "trait": {
+        "id": "crown-contract",
+        "name": "왕관 계약",
+        "description": "둘 다 협력하고 상대가 앞서 있으면 50% 확률로 양쪽 +1점. 강자를 돕지만 자기 점수도 챙깁니다.",
+        "effects": [
+          {
+            "id": "help_leader",
+            "when": {
+              "bothCooperate": true,
+              "selfBehind": true
+            },
+            "chance": 0.5,
+            "maxTriggers": 3,
+            "cooldownRounds": 1,
+            "selfScore": 1,
+            "otherScore": 1,
+            "message": "왕관제조기의 왕관 계약: 앞선 상대와 협력해 양쪽 +1점"
+          }
+        ]
+      }
+    },
+    {
+      "id": "silent_monk",
+      "name": "침묵수도자",
+      "originName": "Silent Monk",
+      "summary": "대부분 협력하지만 세 번 연속 상대가 배신하면 조용히 보복합니다.",
+      "personality": [
+        "인내",
+        "침묵",
+        "늦은 보복"
+      ],
+      "cooperateRate": 0.85,
+      "betrayRate": 0.15,
+      "firstAction": "cooperate",
+      "strategyText": "상대가 최근 3번 연속 배신했을 때만 배신하고, 나머지는 협력합니다.",
+      "strategy": {
+        "type": "ruleSet",
+        "defaultAction": "cooperate",
+        "rules": [
+          {
+            "when": {
+              "opponentLastActions": [
+                "betray",
+                "betray",
+                "betray"
+              ]
+            },
+            "then": "betray"
+          },
+          {
+            "when": {
+              "always": true
+            },
+            "then": "cooperate"
+          }
+        ]
+      },
+      "strength": "실수에는 강하게 반응하지 않아 협력 균형을 유지합니다.",
+      "weakness": "초반 여러 번 착취당한 뒤에야 대응합니다.",
+      "resultComment": {
+        "win": "침묵수도자를 이겼습니다. 긴 인내를 이용했습니다.",
+        "lose": "침묵수도자에게 졌습니다. 늦은 보복과 협력이 균형을 만들었습니다.",
+        "draw": "긴 인내가 무승부 흐름을 만들었습니다."
+      },
+      "imageFallback": "침",
+      "imageFolder": "/assets/opponent-characters/silent_monk/",
+      "imageFileName": "silent_monk.png",
+      "image": "/assets/opponent-characters/silent_monk/silent_monk.png",
+      "trait": {
+        "id": "silent-vow",
+        "name": "침묵 서약",
+        "description": "한 번도 배신하지 않은 채 3라운드 이후 둘 다 협력하면 45% 확률로 +1점. 배신당하면 50% 확률로 최소 1점은 보장합니다.",
+        "effects": [
+          {
+            "id": "pure_coop",
+            "when": {
+              "roundGte": 3,
+              "bothCooperate": true,
+              "selfNeverAction": "betray"
+            },
+            "chance": 0.45,
+            "maxTriggers": 3,
+            "cooldownRounds": 1,
+            "selfScore": 1,
+            "message": "침묵수도자의 침묵 서약: 배신 없는 협력으로 자신 +1점"
+          },
+          {
+            "id": "vow_floor",
+            "when": {
+              "selfWasExploited": true
+            },
+            "chance": 0.5,
+            "maxTriggers": 2,
+            "selfScoreFloor": 1,
+            "message": "침묵수도자의 침묵 서약: 배신당해도 최소 1점"
+          }
+        ]
+      }
+    },
+    {
+      "id": "coin_oracle",
+      "name": "동전예언자",
+      "originName": "Coin Oracle",
+      "summary": "처음엔 무작위처럼 보이지만 상대가 배신을 많이 하면 협력으로 판을 흔듭니다.",
+      "personality": [
+        "예언",
+        "도박",
+        "역방향 판단"
+      ],
+      "cooperateRate": 0.5,
+      "betrayRate": 0.5,
+      "firstAction": "random",
+      "strategyText": "상대 배신률이 60% 이상이면 협력, 협력률이 70% 이상이면 배신, 그 외에는 반반입니다.",
+      "strategy": {
+        "type": "ruleSet",
+        "defaultAction": "cooperate",
+        "rules": [
+          {
+            "when": {
+              "opponentBetrayRateGte": 0.6
+            },
+            "then": "cooperate"
+          },
+          {
+            "when": {
+              "opponentCooperateRateGte": 0.7
+            },
+            "then": "betray"
+          },
+          {
+            "when": {
+              "always": true
+            },
+            "then": {
+              "randomByRate": {
+                "cooperate": 50,
+                "betray": 50
+              }
+            }
+          }
+        ]
+      },
+      "strength": "일반적인 대응과 반대로 움직여 상대 예측을 흐립니다.",
+      "weakness": "전략이 복잡해 스스로도 안정적인 점수 생산이 어렵습니다.",
+      "resultComment": {
+        "win": "동전예언자를 이겼습니다. 이상한 예측을 넘겼습니다.",
+        "lose": "동전예언자에게 졌습니다. 반대로 움직이는 판단에 말렸습니다.",
+        "draw": "예측과 무작위가 섞여 균형이 생겼습니다."
+      },
+      "imageFallback": "동",
+      "imageFolder": "/assets/opponent-characters/coin_oracle/",
+      "imageFileName": "coin_oracle.png",
+      "image": "/assets/opponent-characters/coin_oracle/coin_oracle.png",
+      "trait": {
+        "id": "third-omen",
+        "name": "세 번째 징조",
+        "description": "3라운드마다 35% 확률로 자신 +1점, 상대 -1점. 예언은 강하지만 자주 맞지는 않습니다.",
+        "effects": [
+          {
+            "id": "third_omen",
+            "when": {
+              "roundModulo": {
+                "value": 3,
+                "equals": 0
+              }
+            },
+            "chance": 0.35,
+            "maxTriggers": 3,
+            "selfScore": 1,
+            "otherScore": -1,
+            "message": "동전예언자의 세 번째 징조: 자신 +1점, 상대 -1점"
+          }
+        ]
+      }
+    },
+    {
+      "id": "shadow_partner",
+      "name": "그림자동업자",
+      "originName": "Shadow Partner",
+      "summary": "겉으로는 협력 파트너지만, 자기 배신률이 낮을 때만 몰래 배신합니다.",
+      "personality": [
+        "은밀함",
+        "동업자",
+        "낮은 빈도 착취"
+      ],
+      "cooperateRate": 0.78,
+      "betrayRate": 0.22,
+      "firstAction": "cooperate",
+      "strategyText": "상대가 협력했고 자기 배신률이 20% 이하이면 가끔 배신합니다. 상대가 배신하면 배신으로 대응합니다.",
+      "strategy": {
+        "type": "ruleSet",
+        "defaultAction": "cooperate",
+        "rules": [
+          {
+            "when": {
+              "opponentLastAction": "betray"
+            },
+            "then": "betray"
+          },
+          {
+            "when": {
+              "opponentLastAction": "cooperate",
+              "selfBetrayRateLte": 0.2
+            },
+            "then": {
+              "randomByRate": {
+                "cooperate": 70,
+                "betray": 30
+              }
+            }
+          },
+          {
+            "when": {
+              "always": true
+            },
+            "then": "cooperate"
+          }
+        ]
+      },
+      "strength": "협력자로 보이면서 낮은 빈도 배신 이득을 얻습니다.",
+      "weakness": "보복형 상대에게 걸리면 곧바로 신뢰가 무너집니다.",
+      "resultComment": {
+        "win": "그림자동업자를 이겼습니다. 숨은 배신을 잡아냈습니다.",
+        "lose": "그림자동업자에게 졌습니다. 낮은 빈도 착취가 누적되었습니다.",
+        "draw": "협력과 은밀한 배신이 균형을 이뤘습니다."
+      },
+      "imageFallback": "그",
+      "imageFolder": "/assets/opponent-characters/shadow_partner/",
+      "imageFileName": "shadow_partner.png",
+      "image": "/assets/opponent-characters/shadow_partner/shadow_partner.png",
+      "trait": {
+        "id": "shadow-clause",
+        "name": "그림자 조항",
+        "description": "상대가 직전에 협력했고 이번에 자신이 배신하면 40% 확률로 자신 +1점, 상대 점수는 최대 4점입니다.",
+        "effects": [
+          {
+            "id": "shadow_clause",
+            "when": {
+              "otherLastAction": "cooperate",
+              "selfBetray": true
+            },
+            "chance": 0.4,
+            "maxTriggers": 2,
+            "cooldownRounds": 1,
+            "selfScore": 1,
+            "otherScoreCap": 4,
+            "message": "그림자동업자의 그림자 조항: 직전 협력 상대를 노려 자신 +1점, 상대 점수 최대 4점"
+          }
+        ]
+      }
+    }
+  ]
+}
